@@ -1,4 +1,5 @@
 name: ci
+
 on:
   pull_request:
   push:
@@ -6,7 +7,16 @@ on:
 
 permissions:
   contents: read
+  security-events: write # Required for the security scan to upload results
 
 jobs:
+  # 1. Build and Test
   ci:
     uses: lesley-cyborg/cicd-platform/.github/workflows/node-ci.yml@main
+
+  # 2. Security Gates (Runs in parallel with CI)
+  security:
+    uses: ./.github/workflows/security-scan.yml
+    permissions:
+      contents: read
+      security-events: write
