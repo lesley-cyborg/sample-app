@@ -16,7 +16,7 @@ jobs:
 
   # 2. Security Gates (Runs in parallel with CI)
   security:
-    uses: lesley-cyborg/cicd-platform/.github/workflows/security-scan.yml@main
+    uses: ./.github/workflows/security-scan.yml
     permissions:
       contents: read
       security-events: write
