@@ -1,2 +1,0 @@
-﻿const AWS_KEY = "AKIAZ7Q2XK4MWRBT5NJA";
-const AWS_SECRET = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYz7q2xk4m";
