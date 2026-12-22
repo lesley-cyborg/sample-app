@@ -1,0 +1,4 @@
+npm/corepack/yarn removed from runtime. Rationale: build-time tooling, arbitrary code execution capability, 36 bundled-dep CVEs. Entrypoint is node directly, so nothing depends on npm.
+App code mode 0444, dirs 0555, owner root, process uid 1000. Rationale: prevents in-container code overwrite as a persistence mechanism. Root cause of the original 0777 was the Windows/WSL source mount.
+apk upgrade at build time vs re-pinning the base digest — state which you chose and why.
+Production target: distroless. gcr.io/distroless/nodejs22-debian12 has no shell, no busybox, no npm — eliminating whole CVE classes. Trade-off: no docker exec shell for debugging, and HEALTHCHECK must use exec form with a binary that exists. Deferred; note it as the next hardening step, not a claim.

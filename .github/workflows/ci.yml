@@ -12,11 +12,11 @@ permissions:
 jobs:
   # 1. Build and Test
   ci:
-    uses: lesley-cyborg/cicd-platform/.github/workflows/node-ci.yml@v1.3.0
+    uses: lesley-cyborg/cicd-platform/.github/workflows/node-ci.yml@v1.3.1
 
   # 2. Security Gates (Runs in parallel with CI)
   security:
-    uses: lesley-cyborg/cicd-platform/.github/workflows/security-scan.yml@v1.3.0
+    uses: lesley-cyborg/cicd-platform/.github/workflows/security-scan.yml@v1.3.1
     permissions:
       contents: read
       security-events: write
