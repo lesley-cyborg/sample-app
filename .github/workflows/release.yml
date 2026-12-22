@@ -14,14 +14,14 @@ permissions:
 
 jobs:
   ci:
-    uses: lesley-cyborg/cicd-platform/.github/workflows/node-ci.yml@e8bff3272569046e38ea751e2c6ae460e3ffbd10
+    uses: lesley-cyborg/cicd-platform/.github/workflows/node-ci.yml@08c428d7b11bc465a8a0c9bc38418d9ac54e0df6
 
   security:
-    uses: lesley-cyborg/cicd-platform/.github/workflows/security-scan.yml@e8bff3272569046e38ea751e2c6ae460e3ffbd10
+    uses: lesley-cyborg/cicd-platform/.github/workflows/security-scan.yml@08c428d7b11bc465a8a0c9bc38418d9ac54e0df6
 
   release:
     needs: [ci, security]
-    uses: lesley-cyborg/cicd-platform/.github/workflows/container-release.yml@e8bff3272569046e38ea751e2c6ae460e3ffbd10
+    uses: lesley-cyborg/cicd-platform/.github/workflows/container-release.yml@08c428d7b11bc465a8a0c9bc38418d9ac54e0df6
     with:
       context: .
       dockerfile: Dockerfile
