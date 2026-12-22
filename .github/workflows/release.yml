@@ -1,0 +1,27 @@
+name: release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+  attestations: write
+  security-events: write
+
+jobs:
+  ci:
+    uses: lesley-cyborg/cicd-platform/.github/workflows/node-ci.yml@v1.3.2
+
+  security:
+    uses: lesley-cyborg/cicd-platform/.github/workflows/security-scan.yml@v1.3.2
+
+  release:
+    needs: [ci, security]
+    uses: lesley-cyborg/cicd-platform/.github/workflows/container-release.yml@v1.3.2
+    with:
+      context: .
+      dockerfile: Dockerfile
